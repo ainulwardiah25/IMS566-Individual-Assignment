@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Library Management System - Login</title>
+    
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           GLOBAL RESET
+           Removes browser default styling
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Includes padding/border in width calculations */
+        }
+        
+        /* ========================================
+           BODY - FULL SCREEN CENTERED LAYOUT
+           Creates centered login card effect
+        ======================================== */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Purple gradient background */
+            min-height: 100vh; /* Full viewport height */
+            display: flex; /* Flexbox for centering */
+            align-items: center; /* Vertical centering */
+            justify-content: center; /* Horizontal centering */
+        }
+        
+        /* ========================================
+           LOGIN CONTAINER
+           Constrains width and adds padding for mobile
+        ======================================== */
+        .login-container {
+            width: 100%;
+            max-width: 450px; /* Prevents card from getting too wide */
+            padding: 20px; /* Adds breathing room on mobile */
+        }
+        
+        /* ========================================
+           LOGIN CARD
+           Main white card containing form
+        ======================================== */
+        .login-card {
+            background: white;
+            border-radius: 15px; /* Rounded corners */
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2); /* Floating effect */
+            overflow: hidden; /* Ensures gradient header stays within rounded corners */
+        }
+        
+        /* ========================================
+           LOGIN HEADER
+           Top section with logo and welcome text
+        ======================================== */
+        .login-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        /* Book icon logo */
+        .login-header i {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        
+        /* Main title */
+        .login-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        /* Subtitle text */
+        .login-header p {
+            font-size: 14px;
+            opacity: 0.9; /* Slightly transparent for hierarchy */
+        }
+        
+        /* ========================================
+           LOGIN FORM BODY
+           Contains all form elements
+        ======================================== */
+        .login-body {
+            padding: 40px 30px;
+        }
+        
+        /* ========================================
+           FORM GROUPS
+           Wraps label and input together
+        ======================================== */
+        .form-group {
+            margin-bottom: 25px; /* Spacing between form fields */
+        }
+        
+        /* Form field labels */
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        /* ========================================
+           INPUT GROUP
+           Icon + input field combination
+        ======================================== */
+        .input-group {
+            position: relative; /* Allows absolute positioning of icon */
+        }
+        
+        /* Icon positioning inside input */
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%); /* Perfect vertical centering */
+            color: #667eea;
+        }
+        
+        /* ========================================
+           FORM CONTROLS
+           Text input styling
+        ======================================== */
+        .form-control {
+            width: 100%;
+            padding: 12px 15px 12px 45px; /* Extra left padding for icon */
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s; /* Smooth focus effect */
+        }
+        
+        /* Focus state - highlights active input */
+        .form-control:focus {
+            outline: none; /* Remove default browser outline */
+            border-color: #667eea; /* Match theme color */
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); /* Subtle glow effect */
+        }
+        
+        /* ========================================
+           REMEMBER ME & FORGOT PASSWORD ROW
+           Horizontal layout with space between
+        ======================================== */
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between; /* Items on opposite ends */
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+        
+        /* Checkbox and label container */
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Spacing between checkbox and label */
+        .checkbox-container input {
+            margin-right: 8px;
+        }
+        
+        /* Forgot password link styling */
+        .forgot-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Hover effect for forgot link */
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* ========================================
+           LOGIN BUTTON
+           Primary call-to-action button
+        ======================================== */
+        .btn-login {
+            width: 100%; /* Full width button */
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        /* Hover effect - lifts button */
+        .btn-login:hover {
+            transform: translateY(-2px); /* Subtle lift effect */
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4); /* Enhanced shadow */
+        }
+        
+        /* ========================================
+           DIVIDER
+           Separates form from demo credentials
+        ======================================== */
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        /* Horizontal line effect */
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+        
+        /* Text label on white background */
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative; /* Sits above the line */
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* ========================================
+           DEMO CREDENTIALS BOX
+           Shows test account information
+        ======================================== */
+        .demo-credentials {
+            background: #f8f9fc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Demo box heading */
+        .demo-credentials h4 {
+            font-size: 14px;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        /* Demo credential lines */
+        .demo-credentials p {
+            font-size: 13px;
+            color: #666;
+            margin: 5px 0;
+        }
+        
+        /* Emphasizes credential labels */
+        .demo-credentials strong {
+            color: #333;
+        }
+        
+        /* ========================================
+           ALERT MESSAGES
+           Success and error notifications
+        ======================================== */
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        /* Error alert styling */
+        .alert-danger {
+            background: #fee; /* Light red */
+            color: #c33; /* Dark red text */
+            border: 1px solid #fcc;
+        }
+        
+        /* Success alert styling */
+        .alert-success {
+            background: #efe; /* Light green */
+            color: #3c3; /* Dark green text */
+            border: 1px solid #cfc;
+        }
+        
+        /* ========================================
+           MOBILE RESPONSIVE
+           Adapts padding for smaller screens
+        ======================================== */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 10px;
+            }
+            
+            .login-body {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         LOGIN CONTAINER
+         Centers and constrains the login card
+    ======================================== -->
+    <div class="login-container">
+        <div class="login-card">
+            <!-- ========================================
+                 HEADER SECTION
+                 Branding and welcome message
+            ======================================== -->
+            <div class="login-header">
+                <i class="fas fa-book-open"></i>
+                <h1>Library System</h1>
+                <p>Welcome back! Please login to your account</p>
+            </div>
+            
+            <!-- ========================================
+                 FORM BODY
+                 Contains login form and demo info
+            ======================================== -->
+            <div class="login-body">
+                <!-- Alert message container (initially empty, populated by JavaScript) -->
+                <div id="alertMessage"></div>
+                
+                <!-- Login form -->
+                <form id="loginForm">
+                    <!-- Username field -->
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" class="form-control" id="username" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Password field -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Remember me checkbox and forgot password link -->
+                    <div class="remember-forgot">
+                        <div class="checkbox-container">
+                            <input type="checkbox" id="remember">
+                            <label for="remember" style="margin: 0; font-weight: normal;">Remember Me</label>
+                        </div>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    
+                    <!-- Submit button -->
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                
+                <!-- Divider line -->
+                <div class="divider">
+                    <span>Demo Credentials</span>
+                </div>
+                
+                <!-- Demo credentials display box -->
+                <div class="demo-credentials">
+                    <h4><i class="fas fa-info-circle"></i> Test Accounts</h4>
+                    <p><strong>Librarian:</strong> admin / admin123</p>
+                    <p><strong>Student:</strong> student / student123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ========================================
+           AUTHENTICATION LOGIC
+           Validates credentials and handles login
+        ======================================== */
+        
+        // Array of valid user credentials
+        // In production, this would be server-side validation
+        const validCredentials = [
+            { 
+                username: 'admin', 
+                password: 'admin123', 
+                role: 'librarian', 
+                name: 'Admin User' 
+            },
+            { 
+                username: 'student', 
+                password: 'student123', 
+                role: 'student', 
+                name: 'John Smith' 
+            }
+        ];
+
+        // Form submission event listener
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default form submission
+            
+            // Get entered credentials
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const alertDiv = document.getElementById('alertMessage');
+            
+            // Check if credentials match any valid user
+            const user = validCredentials.find(u => 
+                u.username === username && u.password === password
+            );
+            
+            if (user) {
+                // ========================================
+                // SUCCESSFUL LOGIN
+                // Store user data in session storage
+                // ========================================
+                sessionStorage.setItem('loggedIn', 'true');
+                sessionStorage.setItem('userRole', user.role);
+                sessionStorage.setItem('userName', user.name);
+                
+                // Display success message
+                alertDiv.innerHTML = '<div class="alert alert-success"><i class="fas fa-check-circle"></i> Login successful! Redirecting...</div>';
+                
+                // Redirect to dashboard after 1 second
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1000);
+            } else {
+                // ========================================
+                // FAILED LOGIN
+                // Display error message
+                // ========================================
+                alertDiv.innerHTML = '<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> Invalid username or password!</div>';
+            }
+        });
+    </script>
+</body>
+</html>

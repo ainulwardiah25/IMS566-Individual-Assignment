@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fixed Styles - Copy this CSS</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            background: #f8f9fc;
+        }
+        .instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .css-code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h1>📋 Complete Fixed CSS for Library System</h1>
+        <p><strong>Instructions:</strong> Replace your entire <code>styles.css</code> file content with the CSS code below. This fixes all styling issues in Categories and Reports pages.</p>
+    </div>
+
+    <div class="css-code">
+        <pre>/* ===========================================
+   LIBRARY MANAGEMENT SYSTEM - COMPLETE STYLES
+   Color Palette: Pink & Purple Theme
+   =========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #f8f9fc;
+}
+
+/* ===========================================
+   SIDEBAR NAVIGATION
+   =========================================== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px;
+    background: linear-gradient(180deg, #FA709A 0%, #764ba2 100%);
+    color: white;
+    z-index: 1000;
+    overflow-y: auto;
+    transition: all 0.3s;
+}
+
+.sidebar.collapsed {
+    width: 80px;
+}
+
+.sidebar-brand {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-brand i {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.sidebar-brand h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.sidebar.collapsed .brand-text {
+    display: none;
+}
+
+.nav-menu {
+    padding: 20px 0;
+}
+
+.nav-item {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border-left: 4px solid #FFB6D9;
+}
+
+.nav-item i {
+    width: 30px;
+    font-size: 18px;
+}
+
+.nav-item span {
+    margin-left: 10px;
+}
+
+.sidebar.collapsed .nav-item span {
+    display: none;
+}
+
+/* ===========================================
+   MAIN CONTENT AREA
+   =========================================== */
+.main-content {
+    margin-left: 250px;
+    transition: margin-left 0.3s;
+}
+
+.sidebar.collapsed ~ .main-content {
+    margin-left: 80px;
+}
+
+/* ===========================================
+   TOP NAVIGATION BAR
+   =========================================== */
+.topbar {
+    background: white;
+    padding: 15px 30px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #FA709A;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FA709A 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+}
+
+.logout-btn {
+    padding: 8px 20px;
+    background: #e74a3b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.logout-btn:hover {
+    background: #c9302c;
+}
+
+/* ===========================================
+   CONTAINER & PAGE LAYOUT
+   =========================================== */
+.container {
+    padding: 30px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    color: #5a5c69;
+    font-weight: 700;
+}
+
+.add-btn {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #FA709A 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(250, 112, 154, 0.3);
+}
+
+/* ===========================================
+   SEARCH & FILTER CONTROLS
+   =========================================== */
+.controls {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 250px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #FA709A;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.filter-box {
+    min-width: 200px;
+}
+
+.filter-box select {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.filter-box select:focus {
+    outline: none;
+    border-color: #FA709A;
+}
+
+/* ===========================================
+   STATISTICS CARDS
+   =========================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #FA709A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-info h3 {
+    font-size: 14px;
+    color: #858796;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.stat-info .number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #5a5c69;
+}
+
+.stat-info small {
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+}
+
+.stat-icon {
+    font-size: 40px;
+    color: #dddfeb;
+}
+
+/* ===========================================
+   CATEGORIES GRID
+   =========================================== */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 25px;
+    border-left: 4px solid #764ba2;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.category-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.category-info {
+    flex: 1;
+}
+
+.category-info h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.category-info p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.category-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.category-stats .stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: #764ba2;
+    font-weight: 600;
+}
+
+.category-actions {
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+}
+
+/* ===========================================
+   CHARTS & GRAPHS
+   =========================================== */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.chart-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.chart-card h3 {
+    font-size: 18px;
+    color: #FA709A;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* ===========================================
+   REPORTS GRID
+   =========================================== */
+.reports-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.top-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.top-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fc;
+    border-radius: 8px;
+    border-left: 3px solid #764ba2;
+}
+
+.top-item .rank {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FA709A 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.top-item .info {
+    flex: 1;
+}
+
+.top-item .info strong {
+    display: block;
+    color: #333;
+    margin-bottom: 3px;
+    font-size: 15px;
+}
+
+.top-item .info span {
+    font-size: 13px;
+    color: #666;
+}
+
+/* ===========================================
+   ACTION BUTTONS
+   =========================================== */
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.btn-view {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.btn-edit {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.btn-delete {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN
+   =========================================== */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .charts-grid,
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .category-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .category-actions {
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+    }
+}</pre>
+    </div>
+
+    <div class="instructions" style="margin-top: 20px;">
+        <h2>✅ What This Fixes:</h2>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+            <li><strong>Categories Page:</strong> Properly styled colorful cards with icons and hover effects</li>
+            <li><strong>Reports Page:</strong> Correct layout for statistics cards, charts, and top borrowers list</li>
+            <li><strong>Responsive Design:</strong> Works properly on mobile and tablet devices</li>
+            <li><strong>Hover Effects:</strong> Smooth animations and transitions restored</li>
+        </ul>
+    </div>
+</body>
+</html>

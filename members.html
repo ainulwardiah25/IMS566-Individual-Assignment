@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Library System - Members</title>
+    
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           CSS CUSTOM PROPERTIES
+           Centralized theme variables
+        ======================================== */
+        :root {
+            --primary-gradient: linear-gradient(180deg, #FA709A 0%, #764ba2 100%);
+            --sidebar-width: 250px;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Global reset */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        /* Body - light background */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f8f9fc;
+            min-height: 100vh;
+            overflow-x: hidden; /* Prevents horizontal scroll */
+        }
+
+        /* ========================================
+           SIDEBAR NAVIGATION
+           Fixed left-side navigation menu
+        ======================================== */
+        .sidebar {
+            position: fixed;
+            top: 0; 
+            left: 0; 
+            height: 100vh; /* Full viewport height */
+            width: var(--sidebar-width);
+            background: var(--primary-gradient);
+            color: white; 
+            z-index: 1001; /* Above other content */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth slide animation */
+        }
+
+        /* Collapsed state - slides off-screen */
+        .sidebar.collapsed { 
+            left: calc(var(--sidebar-width) * -1); /* Negative width moves it left */
+        }
+
+        /* Sidebar header with logo */
+        .sidebar-brand { 
+            padding: 35px 20px; 
+            text-align: center; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+        }
+        
+        /* Logo icon */
+        .sidebar-brand i { 
+            font-size: 50px; 
+            display: block; 
+            margin-bottom: 10px; 
+        }
+        
+        /* Branding text */
+        .sidebar-brand h2 { 
+            font-size: 1.2rem; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+
+        /* Navigation menu container */
+        .nav-menu { 
+            padding: 20px 0; 
+        }
+        
+        /* Individual navigation links */
+        .nav-item {
+            padding: 15px 25px; 
+            display: flex; 
+            align-items: center;
+            color: rgba(255,255,255,0.8); 
+            text-decoration: none; 
+            transition: all 0.3s;
+        }
+
+        /* Active and hover states */
+        .nav-item:hover, 
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.15); 
+            color: white; 
+            border-left: 4px solid #FFB6D9; /* Visual indicator */
+        }
+
+        .nav-item i { 
+            width: 30px; 
+            font-size: 18px; 
+        }
+        
+        .nav-item span { 
+            margin-left: 10px; 
+            font-weight: 600; 
+        }
+
+        /* ========================================
+           MAIN CONTENT AREA
+           Right side content (beside sidebar)
+        ======================================== */
+        .main-content {
+            margin-left: var(--sidebar-width); /* Offset by sidebar width */
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* When sidebar collapses, content expands */
+        .sidebar.collapsed ~ .main-content { 
+            margin-left: 0; 
+            width: 100%; 
+        }
+        
+        /* ========================================
+           TOP BAR
+           Sticky header with user info
+        ======================================== */
+        .topbar {
+            background: white; 
+            height: 70px; 
+            padding: 0 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            position: sticky; /* Stays at top when scrolling */
+            top: 0; 
+            z-index: 1000;
+        }
+
+        /* Hamburger menu button */
+        .toggle-btn { 
+            background: none; 
+            border: none; 
+            font-size: 20px; 
+            cursor: pointer; 
+            color: #764ba2; 
+        }
+
+        /* User info section */
+        .user-info { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+        
+        /* User avatar circle with initial */
+        .user-avatar {
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; /* Makes it circular */
+            background: var(--primary-gradient);
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            color: white; 
+            font-weight: 700;
+        }
+
+        /* Logout button */
+        .logout-btn {
+            padding: 8px 15px; 
+            background: #e74a3b; 
+            color: white; 
+            border: none; 
+            border-radius: 5px;
+            cursor: pointer; 
+            font-weight: 600;
+        }
+
+        /* ========================================
+           PAGE CONTENT
+           Main container for page elements
+        ======================================== */
+        .container { 
+            padding: 30px; 
+        }
+        
+        /* Page header with title and action button */
+        .page-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 30px; 
+        }
+        
+        .page-header h1 { 
+            font-size: 1.8rem; 
+            color: #5a5c69; 
+            font-weight: 800; 
+        }
+        
+        /* Add new member button */
+        .add-btn {
+            padding: 12px 25px; 
+            background: var(--primary-gradient); 
+            color: white; 
+            border: none; 
+            border-radius: 8px;
+            cursor: pointer; 
+            font-weight: 700; 
+            box-shadow: 0 4px 15px rgba(250, 112, 154, 0.3); /* Colored shadow */
+        }
+
+        /* ========================================
+           CONTROLS BAR
+           Search and filter section
+        ======================================== */
+        .controls {
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: var(--shadow);
+            margin-bottom: 30px; 
+            display: flex; 
+            gap: 15px; 
+            flex-wrap: wrap; /* Wraps on mobile */
+        }
+        
+        /* Search box with icon */
+        .search-box { 
+            flex: 1; /* Takes up remaining space */
+            min-width: 250px; 
+            position: relative; 
+        }
+        
+        .search-box input { 
+            width: 100%; 
+            padding: 12px 15px 12px 45px; /* Extra left padding for icon */
+            border: 2px solid #e0e0e0; 
+            border-radius: 8px; 
+            outline: none; 
+        }
+        
+        /* Search icon positioning */
+        .search-box i { 
+            position: absolute; 
+            left: 15px; 
+            top: 50%; 
+            transform: translateY(-50%); /* Perfect centering */
+            color: #999; 
+        }
+        
+        /* Filter dropdowns */
+        .filter-box select { 
+            padding: 10px 15px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 8px; 
+            font-size: 14px; 
+            cursor: pointer; 
+            outline: none; 
+        }
+
+        /* ========================================
+           MEMBERS GRID
+           Responsive card layout
+        ======================================== */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); /* Auto-responsive columns */
+            gap: 25px;
+        }
+
+        /* ========================================
+           MEMBER CARD
+           Individual member display card
+        ======================================== */
+        .member-card { 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: var(--shadow); 
+            overflow: hidden; 
+            transition: all 0.3s; 
+        }
+        
+        /* Lift effect on hover */
+        .member-card:hover { 
+            transform: translateY(-5px); 
+        }
+        
+        /* Card header with gradient background */
+        .member-header { 
+            background: var(--primary-gradient); 
+            padding: 25px 20px; 
+            text-align: center; 
+            color: white; 
+        }
+        
+        /* Member avatar circle with initial */
+        .member-avatar-circle { 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 50%; 
+            background: white; 
+            color: #764ba2; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 28px; 
+            font-weight: 800; 
+            margin: 0 auto 12px; 
+            border: 4px solid rgba(255,255,255,0.3); 
+        }
+        
+        .member-name { 
+            font-size: 1.2rem; 
+            font-weight: 700; 
+        }
+        
+        .member-id { 
+            font-size: 0.85rem; 
+            opacity: 0.9; 
+        }
+        
+        /* Card body with member details */
+        .member-body { 
+            padding: 20px; 
+        }
+        
+        /* Information rows (email, type, etc.) */
+        .info-row { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 12px; 
+            font-size: 14px; 
+            color: #5a5c69; 
+        }
+        
+        .info-row i { 
+            width: 25px; 
+            color: #FA709A; /* Icon color */
+        }
+        
+        /* ========================================
+           MEMBER STATISTICS
+           Shows borrowed books and limit
+        ======================================== */
+        .member-stats { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 10px; 
+            margin: 15px 0; 
+        }
+        
+        /* Individual stat box */
+        .stat-box { 
+            text-align: center; 
+            padding: 10px; 
+            background: #f8f9fc; 
+            border-radius: 8px; 
+        }
+        
+        .stat-box .number { 
+            font-size: 20px; 
+            font-weight: 800; 
+            color: #764ba2; 
+        }
+        
+        .stat-box .label { 
+            font-size: 11px; 
+            color: #858796; 
+            text-transform: uppercase; 
+        }
+        
+        /* ========================================
+           STATUS BADGES
+           Active/Inactive indicators
+        ======================================== */
+        .status-badge { 
+            display: inline-block; 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+            font-weight: 700; 
+            margin-bottom: 15px; 
+        }
+        
+        /* Green badge for active members */
+        .status-active { 
+            background: #d1fae5; 
+            color: #065f46; 
+        }
+        
+        /* Red badge for inactive members */
+        .status-inactive { 
+            background: #fee2e2; 
+            color: #991b1b; 
+        }
+        
+        /* ========================================
+           ACTION BUTTONS
+           View, Edit, Delete buttons
+        ======================================== */
+        .member-actions { 
+            display: flex; 
+            gap: 8px; 
+        }
+        
+        .action-btn { 
+            flex: 1; /* Equal width buttons */
+            padding: 10px; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: 700; 
+            font-size: 12px; 
+            transition: 0.2s; 
+        }
+        
+        /* Button color variations */
+        .btn-view { 
+            background: #f0f4ff; 
+            color: #4e73df; 
+        }
+        
+        .btn-edit { 
+            background: #fff9e6; 
+            color: #f6c23e; 
+        }
+        
+        .btn-delete { 
+            background: #fff0f0; 
+            color: #e74a3b; 
+        }
+
+        /* ========================================
+           MODAL (Add Member Form)
+           Overlay dialog for adding new members
+        ======================================== */
+        .modal-overlay {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(0,0,0,0.5); /* Semi-transparent black */
+            display: none; /* Hidden by default */
+            justify-content: center; 
+            align-items: center; 
+            z-index: 2000; /* Above everything */
+            backdrop-filter: blur(4px); /* Blur background */
+        }
+
+        /* Modal content box */
+        .modal-content {
+            background: white; 
+            width: 100%; 
+            max-width: 500px;
+            border-radius: 15px; 
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: modalSlide 0.3s ease-out; /* Slide-in animation */
+        }
+
+        /* Slide-in animation keyframes */
+        @keyframes modalSlide {
+            from { 
+                transform: translateY(-20px); 
+                opacity: 0; 
+            }
+            to { 
+                transform: translateY(0); 
+                opacity: 1; 
+            }
+        }
+
+        /* Modal header */
+        .modal-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 25px; 
+        }
+        
+        .modal-header h2 { 
+            color: #5a5c69; 
+            font-weight: 800; 
+        }
+        
+        /* Close button (X) */
+        .close-modal { 
+            background: none; 
+            border: none; 
+            font-size: 24px; 
+            color: #999; 
+            cursor: pointer; 
+        }
+
+        /* ========================================
+           FORM ELEMENTS
+           Input fields and labels
+        ======================================== */
+        .form-group { 
+            margin-bottom: 20px; 
+        }
+        
+        .form-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 700; 
+            color: #5a5c69; 
+            font-size: 14px; 
+        }
+        
+        .form-group input, 
+        .form-group select {
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 8px; 
+            outline: none; 
+            font-family: inherit;
+        }
+        
+        /* Focus state for inputs */
+        .form-group input:focus { 
+            border-color: #FA709A; 
+        }
+
+        /* Form action buttons */
+        .form-actions { 
+            display: flex; 
+            gap: 10px; 
+            margin-top: 30px; 
+        }
+        
+        .form-actions button { 
+            flex: 1; 
+            padding: 12px; 
+            border-radius: 8px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            border: none; 
+        }
+        
+        /* Cancel button */
+        .btn-cancel { 
+            background: #f8f9fc; 
+            color: #858796; 
+        }
+        
+        /* Save button */
+        .btn-save { 
+            background: var(--primary-gradient); 
+            color: white; 
+        }
+
+        /* ========================================
+           MOBILE RESPONSIVE
+           Adapts layout for smaller screens
+        ======================================== */
+        @media (max-width: 768px) {
+            /* Hide sidebar by default on mobile */
+            .sidebar { 
+                left: calc(var(--sidebar-width) * -1); 
+            }
+            
+            /* Show sidebar when active */
+            .sidebar.mobile-active { 
+                left: 0; 
+                box-shadow: 5px 0 15px rgba(0,0,0,0.2); 
+            }
+            
+            /* Full width content on mobile */
+            .main-content { 
+                margin-left: 0; 
+                width: 100%; 
+            }
+            
+            /* Dim background when sidebar is open */
+            .sidebar.mobile-active ~ .main-content { 
+                filter: brightness(0.7); 
+                pointer-events: none; /* Disable interaction */
+            }
+            
+            /* Stack page header elements */
+            .page-header { 
+                flex-direction: column; 
+                align-items: flex-start; 
+                gap: 15px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+         SIDEBAR NAVIGATION
+         Fixed left-side menu
+    ======================================== -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-book-open"></i>
+            <h2>Library System</h2>
+        </div>
+        <div class="nav-menu">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="books.html" class="nav-item">
+                <i class="fas fa-book"></i>
+                <span>Books</span>
+            </a>
+            <!-- Active page -->
+            <a href="members.html" class="nav-item active">
+                <i class="fas fa-users"></i>
+                <span>Members</span>
+            </a>
+            <a href="borrowings.html" class="nav-item">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Borrowings</span>
+            </a>
+            <a href="categories.html" class="nav-item">
+                <i class="fas fa-tags"></i>
+                <span>Categories</span>
+            </a>
+            <a href="reports.html" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MAIN CONTENT AREA
+    ======================================== -->
+    <div class="main-content" id="mainContent">
+        <!-- Top bar with toggle and user info -->
+        <div class="topbar">
+            <button class="toggle-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <span style="font-weight:700; color:#5a5c69;">Admin User</span>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </div>
+
+        <!-- Page content -->
+        <div class="container">
+            <!-- Page header -->
+            <div class="page-header">
+                <h1>Members Management</h1>
+                <button class="add-btn" onclick="openModal()">
+                    <i class="fas fa-user-plus"></i> Add New Member
+                </button>
+            </div>
+
+            <!-- Search and filter controls -->
+            <div class="controls">
+                <!-- Search box -->
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name, ID, email...">
+                </div>
+                <!-- Type filter -->
+                <div class="filter-box">
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value=" ">-</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="staff">Staff</option>
+                    </select>
+                </div>
+                <!-- Status filter -->
+                <div class="filter-box">
+                    <select id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Members grid (populated by JavaScript) -->
+            <div class="members-grid" id="membersGrid"></div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         ADD MEMBER MODAL
+         Popup form for adding new members
+    ======================================== -->
+    <div class="modal-overlay" id="memberModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Member</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="addMemberForm">
+                <!-- Name field -->
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="mName" required placeholder="Enter full name">
+                </div>
+                <!-- Email field -->
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="mEmail" required placeholder="email@university.edu">
+                </div>
+                <!-- Phone field -->
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="mPhone" required placeholder="555-0000">
+                </div>
+                <!-- Type dropdown -->
+                <div class="form-group">
+                    <label>Member Type</label>
+                    <select id="mType" required>
+                        <option value=" ">-</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="staff">Staff</option>
+                    </select>
+                </div>
+                <!-- Action buttons -->
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Save Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* ========================================
+           SIDEBAR TOGGLE LOGIC
+           Handles sidebar collapse/expand
+        ======================================== */
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            // Mobile: Toggle 'mobile-active' class
+            // Desktop: Toggle 'collapsed' class
+            if (window.innerWidth <= 768) {
+                sidebar.classList.toggle('mobile-active');
+            } else {
+                sidebar.classList.toggle('collapsed');
+            }
+        }
+
+        /* ========================================
+           MODAL MANAGEMENT
+           Open/close add member form
+        ======================================== */
+        const modal = document.getElementById('memberModal');
+        const form = document.getElementById('addMemberForm');
+
+        // Open modal
+        function openModal() {
+            modal.style.display = 'flex';
+        }
+
+        // Close modal and reset form
+        function closeModal() {
+            modal.style.display = 'none';
+            form.reset();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == modal) closeModal();
+        }
+
+        /* ========================================
+           MEMBERS DATA
+           Array of member objects
+        ======================================== */
+        const members = [
+            { id: 'M001', name: 'John Smith', type: 'student', email: 'john.smith@university.edu', phone: '555-0101', borrowedBooks: 3, status: 'active', joined: '2023-01-15' },
+            { id: 'M002', name: 'Sarah Johnson', type: 'faculty', email: 'sarah.j@university.edu', phone: '555-0102', borrowedBooks: 5, status: 'active', joined: '2022-08-20' },
+            { id: 'M003', name: 'Mike Davis', type: 'student', email: 'mike.davis@university.edu', phone: '555-0103', borrowedBooks: 2, status: 'active', joined: '2023-03-10' },
+            { id: 'M004', name: 'Emily Brown', type: 'staff', email: 'emily.brown@university.edu', phone: '555-0104', borrowedBooks: 1, status: 'active', joined: '2022-11-05' },
+            { id: 'M005', name: 'David Wilson', type: 'student', email: 'david.w@university.edu', phone: '555-0105', borrowedBooks: 0, status: 'inactive', joined: '2023-02-28' },
+            { id: 'M006', name: 'Lisa Anderson', type: 'faculty', email: 'lisa.a@university.edu', phone: '555-0106', borrowedBooks: 4, status: 'active', joined: '2021-09-12' },
+            { id: 'M007', name: 'James Taylor', type: 'student', email: 'james.t@university.edu', phone: '555-0107', borrowedBooks: 2, status: 'active', joined: '2023-04-18' },
+            { id: 'M008', name: 'Jennifer Martinez', type: 'staff', email: 'jennifer.m@university.edu', phone: '555-0108', borrowedBooks: 3, status: 'active', joined: '2022-06-30' },
+        ];
+
+        /* ========================================
+           RENDER MEMBERS FUNCTION
+           Dynamically generates member cards
+        ======================================== */
+        function renderMembers(membersToRender) {
+            const grid = document.getElementById('membersGrid');
+            // Map each member to HTML card
+            grid.innerHTML = membersToRender.map(member => `
+                <div class="member-card">
+                    <!-- Card header with gradient -->
+                    <div class="member-header">
+                        <div class="member-avatar-circle">${member.name.charAt(0)}</div>
+                        <div class="member-name">${member.name}</div>
+                        <div class="member-id">${member.id}</div>
+                    </div>
+                    <!-- Card body with details -->
+                    <div class="member-body">
+                        <!-- Status badge -->
+                        <div class="status-badge ${member.status === 'active' ? 'status-active' : 'status-inactive'}">
+                            ${member.status.toUpperCase()}
+                        </div>
+                        <!-- Member info rows -->
+                        <div class="info-row">
+                            <i class="fas fa-user-tag"></i>
+                            <span>${member.type.charAt(0).toUpperCase() + member.type.slice(1)}</span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-envelope"></i>
+                            <span>${member.email}</span>
+                        </div>
+                        <div class="info-row">
+                            <i class="fas fa-calendar"></i>
+                            <span>Joined: ${member.joined}</span>
+                        </div>
+                        <!-- Statistics grid -->
+                        <div class="member-stats">
+                            <div class="stat-box">
+                                <div class="number">${member.borrowedBooks}</div>
+                                <div class="label">Borrowed</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="number">5</div>
+                                <div class="label">Limit</div>
+                            </div>
+                        </div>
+                        <!-- Action buttons -->
+                        <div class="member-actions">
+                            <button class="action-btn btn-view"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-edit"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn btn-delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join(''); // Join array into single HTML string
+        }
+
+        /* ========================================
+           FORM SUBMISSION HANDLER
+           Adds new member to array
+        ======================================== */
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevent page reload
+            
+            // Create new member object from form data
+            const newMember = {
+                id: 'M00' + (members.length + 1), // Auto-increment ID
+                name: document.getElementById('mName').value,
+                email: document.getElementById('mEmail').value,
+                phone: document.getElementById('mPhone').value,
+                type: document.getElementById('mType').value,
+                borrowedBooks: 0, // New members start with 0
+                status: 'active', // New members are active
+                joined: new Date().toISOString().split('T')[0] // Current date
+            };
+            
+            // Add to members array
+            members.push(newMember);
+            
+            // Re-render grid
+            renderMembers(members);
+            
+            // Close modal
+            closeModal();
+        });
+
+        /* ========================================
+           SEARCH FUNCTIONALITY
+           Filters members as user types
+        ======================================== */
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            // Filter members by name or ID
+            renderMembers(members.filter(m => 
+                m.name.toLowerCase().includes(val) || 
+                m.id.toLowerCase().includes(val

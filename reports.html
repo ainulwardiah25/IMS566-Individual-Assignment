@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Library System - Reports & Analytics</title>
+    
+    <!-- Google Fonts - Nunito for modern, readable typography -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js library for data visualization -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+    <style>
+        /* ========================================
+           CSS CUSTOM PROPERTIES (Variables)
+           Centralized theming for easy customization
+        ======================================== */
+        :root {
+            --primary-gradient: linear-gradient(180deg, #FA709A 0%, #764ba2 100%);
+            --sidebar-width: 250px;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Reset default browser styles */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        /* Main body styling with flexbox layout */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f8f9fc;
+            display: flex; /* Creates two-column layout (sidebar + content) */
+        }
+
+        /* ========================================
+           SIDEBAR NAVIGATION
+           Fixed position sidebar with gradient background
+        ======================================== */
+        .sidebar {
+            position: fixed;
+            height: 100vh; /* Full viewport height */
+            width: var(--sidebar-width);
+            background: var(--primary-gradient);
+            color: white;
+            z-index: 1000; /* Ensures sidebar stays on top */
+            transition: all 0.3s; /* Smooth transitions for responsive behavior */
+        }
+
+        /* Sidebar header with logo and branding */
+        .sidebar-brand {
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Logo icon - displayed above text */
+        .sidebar-brand i {
+            font-size: 50px;
+            display: block; /* Forces icon on its own line */
+            margin-bottom: 10px;
+        }
+
+        /* Branding text */
+        .sidebar-brand h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation menu container */
+        .nav-menu { 
+            padding: 20px 0; 
+        }
+
+        /* Individual navigation items */
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        /* Hover and active states - highlights current page */
+        .nav-item:hover, 
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border-left: 4px solid #FFB6D9; /* Visual indicator */
+        }
+
+        /* Navigation icons - fixed width for alignment */
+        .nav-item i { 
+            width: 30px; 
+            font-size: 18px; 
+        }
+        
+        /* Navigation text labels */
+        .nav-item span { 
+            margin-left: 10px; 
+            font-weight: 600; 
+        }
+
+        /* ========================================
+           MAIN CONTENT AREA
+           Occupies remaining space beside sidebar
+        ======================================== */
+        .main-content {
+            flex: 1; /* Takes up remaining horizontal space */
+            margin-left: var(--sidebar-width); /* Offset by sidebar width */
+            min-height: 100vh;
+        }
+
+        /* Top navigation bar */
+        .topbar {
+            height: 70px;
+            background: white;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between; /* Space between left and right items */
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Admin label styling */
+        .admin-label { 
+            font-weight: 600; 
+            color: #5a5c69; 
+        }
+
+        /* Main content container with max-width constraint */
+        .container { 
+            padding: 30px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        /* Page header section */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* Page title */
+        .page-header h1 { 
+            font-size: 1.8rem; 
+            color: #5a5c69; 
+            font-weight: 800; 
+        }
+
+        /* ========================================
+           REPORT CARDS LAYOUT
+           Grid system for responsive card layout
+        ======================================== */
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(45%, 1fr)); /* Responsive 2-column layout */
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        /* Individual report card styling */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+        }
+
+        /* Card header with title and icon */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f2f6;
+        }
+
+        /* ========================================
+           RANKING SYSTEM COMPONENTS
+           Used for top lenders and popular books
+        ======================================== */
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #fafafa;
+        }
+
+        /* Circular rank badge (1, 2, 3, etc.) */
+        .rank-number {
+            width: 35px; 
+            height: 35px;
+            background: #f1f2f6;
+            color: #764ba2;
+            border-radius: 50%; /* Makes it circular */
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-weight: 800; 
+            margin-right: 15px;
+        }
+
+        /* Info badge for metrics (e.g., "42 Books") */
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: #fff0f3;
+            color: #FA709A;
+            margin-left: auto; /* Pushes badge to right side */
+        }
+
+        /* ========================================
+           PRINT STYLES
+           Optimizes page for PDF generation
+        ======================================== */
+        @media print {
+            /* Hide interactive elements when printing */
+            .sidebar, 
+            .topbar, 
+            .btn-print { 
+                display: none !important; 
+            }
+            
+            /* Expand content to full width */
+            .main-content { 
+                margin: 0 !important; 
+                width: 100% !important; 
+            }
+            
+            /* Simplify card styling for print */
+            .card { 
+                box-shadow: none; 
+                border: 1px solid #eee; 
+                break-inside: avoid; /* Prevents page breaks within cards */
+            }
+        }
+
+        /* ========================================
+           MOBILE RESPONSIVE DESIGN
+           Adapts layout for smaller screens
+        ======================================== */
+        @media (max-width: 768px) {
+            /* Hide sidebar on mobile by default */
+            .sidebar { 
+                left: -250px; 
+            }
+            
+            /* Remove left margin on mobile */
+            .main-content { 
+                margin-left: 0; 
+            }
+            
+            /* Stack cards vertically on mobile */
+            .report-grid { 
+                grid-template-columns: 1fr; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+         SIDEBAR NAVIGATION
+         Fixed navigation menu with links to all pages
+    ======================================== -->
+    <div class="sidebar" id="sidebar">
+        <!-- Logo and branding section -->
+        <div class="sidebar-brand">
+            <i class="fas fa-book-open"></i>
+            <h2>Library System</h2>
+        </div>
+        
+        <!-- Navigation menu -->
+        <div class="nav-menu">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="books.html" class="nav-item">
+                <i class="fas fa-book"></i>
+                <span>Books</span>
+            </a>
+            <a href="members.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Members</span>
+            </a>
+            <a href="borrowings.html" class="nav-item">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Borrowings</span>
+            </a>
+            <a href="categories.html" class="nav-item">
+                <i class="fas fa-tags"></i>
+                <span>Categories</span>
+            </a>
+            <!-- Active page indicator -->
+            <a href="reports.html" class="nav-item active">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MAIN CONTENT AREA
+         Contains topbar and page content
+    ======================================== -->
+    <div class="main-content">
+        <!-- Top navigation bar -->
+        <div class="topbar">
+            <div class="admin-label">
+                <i class="fas fa-user-circle"></i> Admin Mode
+            </div>
+            <button class="logout-btn" style="background: #e74a3b; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+                Logout
+            </button>
+        </div>
+
+        <!-- Main content container -->
+        <div class="container">
+            <!-- Page header with title and actions -->
+            <div class="page-header">
+                <div>
+                    <h1>Reports & Analytics</h1>
+                    <!-- Dynamic date display - populated by JavaScript -->
+                    <p id="report-date" style="color: #858796;"></p>
+                </div>
+                <!-- Print/PDF download button -->
+                <button class="btn-print" onclick="window.print()" style="background: var(--primary-gradient); color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 700;">
+                    <i class="fas fa-file-pdf"></i> Download PDF
+                </button>
+            </div>
+
+            <!-- ========================================
+                 RANKING CARDS ROW
+                 Displays top performers
+            ======================================== -->
+            <div class="report-grid">
+                <!-- Top Lenders Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Top Lenders</h3>
+                        <i class="fas fa-medal" style="color: gold;"></i>
+                    </div>
+                    <!-- Rank #1 -->
+                    <div class="ranking-item">
+                        <div class="rank-number">1</div>
+                        <div>
+                            <strong>Sarah Jenkins</strong><br>
+                            <small>ID: #4402</small>
+                        </div>
+                        <div class="badge">42 Books</div>
+                    </div>
+                    <!-- Rank #2 -->
+                    <div class="ranking-item">
+                        <div class="rank-number">2</div>
+                        <div>
+                            <strong>Michael Chen</strong><br>
+                            <small>ID: #3910</small>
+                        </div>
+                        <div class="badge">35 Books</div>
+                    </div>
+                </div>
+
+                <!-- Popular Books Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Popular Books</h3>
+                        <i class="fas fa-fire" style="color: #FA709A;"></i>
+                    </div>
+                    <!-- Rank #1 -->
+                    <div class="ranking-item">
+                        <div class="rank-number">1</div>
+                        <div>
+                            <strong>Atomic Habits</strong><br>
+                            <small>James Clear</small>
+                        </div>
+                        <div class="badge">120 Loans</div>
+                    </div>
+                    <!-- Rank #2 -->
+                    <div class="ranking-item">
+                        <div class="rank-number">2</div>
+                        <div>
+                            <strong>The Great Gatsby</strong><br>
+                            <small>F. Scott Fitzgerald</small>
+                        </div>
+                        <div class="badge">98 Loans</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================
+                 CHARTS ROW
+                 Visualizations using Chart.js
+            ======================================== -->
+            <div class="report-grid">
+                <!-- Line Chart - Shows trends over time -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Monthly Trends</h3>
+                    </div>
+                    <canvas id="trendChart"></canvas>
+                </div>
+                
+                <!-- Doughnut Chart - Shows category distribution -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Category Share</h3>
+                    </div>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ========================================
+           JAVASCRIPT FUNCTIONALITY
+           Handles dynamic content and charts
+        ======================================== */
+        
+        // Display current date in report header
+        document.getElementById('report-date').innerText = 'Generated on: ' + new Date().toLocaleDateString();
+
+        /* ========================================
+           MONTHLY TRENDS LINE CHART
+           Shows borrowing activity over 6 months
+        ======================================== */
+        const ctx1 = document.getElementById('trendChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line', // Line chart type
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], // X-axis labels
+                datasets: [{
+                    label: 'Loans', // Dataset label
+                    data: [450, 590, 800, 720, 950, 1100], // Y-axis data points
+                    borderColor: '#764ba2', // Line color
+                    tension: 0.4, // Curve smoothness (0 = straight, 1 = very curved)
+                    fill: true, // Fill area under line
+                    backgroundColor: 'rgba(118, 75, 162, 0.1)' // Fill color with transparency
+                }]
+            },
+            options: { 
+                responsive: true, // Adapts to container size
+                plugins: { 
+                    legend: { 
+                        display: false // Hide legend since we only have one dataset
+                    } 
+                } 
+            }
+        });
+
+        /* ========================================
+           CATEGORY DISTRIBUTION DOUGHNUT CHART
+           Shows percentage breakdown by category
+        ======================================== */
+        const ctx2 = document.getElementById('categoryChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut', // Doughnut chart (pie chart with hole in center)
+            data: {
+                labels: ['Fiction', 'Tech', 'History', 'Other'], // Category names
+                datasets: [{
+                    data: [40, 30, 20, 10], // Percentage values (must sum to 100)
+                    backgroundColor: ['#FA709A', '#764ba2', '#FFB6D9', '#f1f2f6'] // Slice colors
+                }]
+            },
+            options: { 
+                responsive: true, // Adapts to container size
+                plugins: { 
+                    legend: { 
+                        position: 'bottom' // Legend below chart
+                    } 
+                } 
+            }
+        });
+    </script>
+</body>
+</html>
